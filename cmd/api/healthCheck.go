@@ -1,12 +1,20 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 )
 
 func (app *application) healthCheck(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "status:available")
-	fmt.Fprintf(w, "environment: %s\n", app.config.env)
-	fmt.Fprintf(w, "version: %s\n ", version)
+	data := map[string]string{
+		"status":      "available",
+		"environment": app.config.env,
+		"version":     version,
+	}
+
+	err := app.writeJSON(w, data, http.StatusOK, nil)
+	if err != nil {
+		app.logger.Println(err)
+		http.Error(w, "The server encounter an issue and could not process", http.StatusInternalServerError)
+		return
+	}
 }
