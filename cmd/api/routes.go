@@ -10,8 +10,13 @@ func (app *application) routes() *httprouter.Router {
 	router := httprouter.New()
 	router.HandlerFunc(http.MethodGet, "/v1/healthcheck", app.healthCheck)
 
+	//<--- routing error --->
+	router.MethodNotAllowed = http.HandlerFunc(app.methodNotAllowedResponse)
+	router.NotFound = http.HandlerFunc(app.notFoundResponse)
+
 	//<--------- router for getting group -------->
 	router.HandlerFunc(http.MethodGet, "/v1/groups", app.getGroupsHandler)
 	router.HandlerFunc(http.MethodGet, "/v1/groups/:id/members", app.getGroupmembersHandler)
+
 	return router
 }

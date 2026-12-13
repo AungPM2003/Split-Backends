@@ -14,8 +14,7 @@ func (app *application) getGroupsHandler(w http.ResponseWriter, r *http.Request)
 	}
 	err := app.writeJSON(w, envelope{"group": data}, http.StatusOK, nil)
 	if err != nil {
-		app.logger.Println(err)
-		http.Error(w, "The server encounterd error", http.StatusInternalServerError)
+		app.serverErrorResponse(w, r, err)
 		return
 	}
 
@@ -24,7 +23,7 @@ func (app *application) getGroupsHandler(w http.ResponseWriter, r *http.Request)
 func (app *application) getGroupmembersHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := app.readIDParam(r)
 	if err != nil {
-		http.NotFound(w, r)
+		app.notFoundResponse(w, r)
 		return
 	}
 	data := data.GroupMembers{
@@ -35,7 +34,7 @@ func (app *application) getGroupmembersHandler(w http.ResponseWriter, r *http.Re
 	}
 	err = app.writeJSON(w, envelope{"group_members": data}, http.StatusOK, nil)
 	if err != nil {
-		app.logger.Println(err)
-		http.Error(w, "The server encounterd error", http.StatusInternalServerError)
+		app.serverErrorResponse(w, r, err)
+		return
 	}
 }
