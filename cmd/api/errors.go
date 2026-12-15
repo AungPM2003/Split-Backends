@@ -12,7 +12,6 @@ func (app *application) LogError(err error) {
 
 // <--- Sending client with JSON error format --->
 func (app *application) errorJSONRepsonse(w http.ResponseWriter, r *http.Request, message interface{}, status int) {
-
 	env := envelope{
 		"error": message,
 	}
@@ -39,6 +38,6 @@ func (app *application) notFoundResponse(w http.ResponseWriter, r *http.Request)
 
 // <-- Customize method not Allow Error -->
 func (app *application) methodNotAllowedResponse(w http.ResponseWriter, r *http.Request) {
-	message := fmt.Sprintf("The %d method is not allowed", r.Method)
+	message := fmt.Sprintf("The %s method is not allowed for this resource", r.Method)
 	app.errorJSONRepsonse(w, r, message, http.StatusMethodNotAllowed)
 }

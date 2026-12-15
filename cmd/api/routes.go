@@ -14,9 +14,9 @@ func (app *application) routes() *httprouter.Router {
 	router.MethodNotAllowed = http.HandlerFunc(app.methodNotAllowedResponse)
 	router.NotFound = http.HandlerFunc(app.notFoundResponse)
 
-	//<--------- router for getting group -------->
+	//<--------- router for group -------->
 	router.HandlerFunc(http.MethodGet, "/v1/groups", app.getGroupsHandler)
 	router.HandlerFunc(http.MethodGet, "/v1/groups/:id/members", app.getGroupmembersHandler)
-
+	router.HandlerFunc(http.MethodPost, "/v1/group", app.createGroupHandler)
 	return router
 }
